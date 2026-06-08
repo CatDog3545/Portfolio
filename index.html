@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Portfolio</title>
+<style>
+
+:root {
+  --bg-color: #fafafa;
+  --text-color: #222;
+  --text-muted: #666;
+  --accent-color: #000;
+  --border-color: #e5e5e5;
+  --card-bg: #fff;
+  --radius: 12px;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --transition: all 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #111;
+    --text-color: #eee;
+    --text-muted: #999;
+    --accent-color: #fff;
+    --border-color: #333;
+    --card-bg: #1a1a1a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3 {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1rem; }
+
+
+.portfolio-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  display: block;
+}
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+.skill-tag {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Layout */
+.portfolio-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.portfolio-hero {
+  margin-bottom: 5rem;
+  text-align: left;
+}
+
+.portfolio-hero p {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.notion-eyebrow {
+  display: inline-block;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.notion-button-group {
+  display: flex;
+  gap: 1rem;
+}
+
+button, .notion-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+
+.notion-button[data-variant="primary"], button[type="submit"] {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+}
+
+.notion-button[data-variant="primary"]:hover, button[type="submit"]:hover {
+  opacity: 0.8;
+}
+
+.notion-button[data-variant="secondary"], .notion-button[data-variant="tertiary"] {
+  background-color: transparent;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.notion-button[data-variant="secondary"]:hover, .notion-button[data-variant="tertiary"]:hover {
+  background-color: var(--border-color);
+}
+
+/* Callout */
+.notion-callout {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  margin-bottom: 4rem;
+}
+
+.notion-callout p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.notion-callout strong { display: block; margin-bottom: 0.25rem; font-size: 1rem; }
+
+/* Grid */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading h2 { margin: 0; }
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.category-tab {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+}
+
+.category-tab:hover,
+.category-tab.is-active {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  border-color: var(--accent-color);
+}
+
+.project-category {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 1.25rem 1.5rem 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Cards */
+.notion-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+.notion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+}
+
+.project-card {
+  position: relative;
+}
+
+.project-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.delete-card {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(229, 72, 77, 0.35);
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.project-card:hover .delete-card,
+.project-card:focus-within .delete-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delete-card:hover {
+  background: #d13438;
+  transform: translateY(0) scale(1.05);
+}
+
+.delete-card:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.project-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.notion-card:hover .project-image {
+  transform: scale(1.03);
+}
+
+.open-pill {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.9);
+  color: #000;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: var(--transition);
+  backdrop-filter: blur(4px);
+}
+
+.notion-card:hover .open-pill {
+  opacity: 1;
+}
+
+.notion-card h3 {
+  margin: 1.5rem 1.5rem 0.5rem;
+}
+
+.notion-card p {
+  margin: 0 1.5rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Add Card */
+.add-card {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: transparent;
+  border: 1px dashed var(--border-color);
+  cursor: pointer;
+  padding: 3rem 1.5rem;
+}
+
+.add-card:hover {
+  background-color: var(--card-bg);
+  border-style: solid;
+}
+
+.plus-mark {
+  font-size: 2rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.add-card h3 { margin: 0 0 0.5rem; }
+.add-card p { margin: 0; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.project-modal {
+  background: var(--bg-color);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.icon-button {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.icon-button:hover { color: var(--text-color); }
+
+.project-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.project-form input[type="text"],
+.project-form input[type="url"],
+.project-form select,
+.project-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.project-form input:focus,
+.project-form select:focus,
+.project-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.project-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.image-drop {
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.image-drop:hover {
+  background-color: var(--card-bg);
+}
+
+.image-drop input[type="file"] { display: none; }
+
+.image-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background-color: var(--border-color);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.image-drop div:last-child {
+  text-align: left;
+}
+
+.image-drop p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.notion-footer {
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2.25rem; }
+  .portfolio-shell { padding: 3rem 1.5rem; }
+  .section-heading { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .notion-button-group { flex-direction: column; width: 100%; }
+  .notion-button-group a, .notion-button-group button { width: 100%; }
+  .delete-card { opacity: 1; transform: none; }
+}
+
+/* Admin Lock */
+.admin-lock {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  opacity: 0.2;
+  transition: opacity 0.2s;
+  z-index: 50;
+}
+.admin-lock:hover {
+  opacity: 0.8;
+}
+
+body:not(.is-admin) .admin-only {
+  display: none !important;
+}
+
+</style>
+</head>
+<body>
+
+	<button class="admin-lock" id="adminLockBtn" title="Admin Access">🔒</button>
+
+	<!-- Login Modal -->
+	<div class="modal-backdrop" id="loginModal" hidden>
+		<div class="project-modal" role="dialog" aria-modal="true">
+			<div class="modal-header">
+				<div>
+					<span class="notion-eyebrow">Admin</span>
+					<h2>Login to Supabase</h2>
+				</div>
+				<button class="icon-button" id="closeLoginModal" type="button">×</button>
+			</div>
+			<form id="loginForm" class="project-form">
+				<div style="margin-bottom: 1rem;">
+					<label for="loginEmail">Email</label>
+					<input id="loginEmail" type="email" placeholder="you@example.com" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-color); font-family: inherit;" />
+				</div>
+				<div style="margin-bottom: 1.5rem;">
+					<label for="loginPassword">Password</label>
+					<input id="loginPassword" type="password" placeholder="••••••••" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-color); font-family: inherit;" />
+				</div>
+				<div class="modal-actions">
+					<button class="notion-button" data-variant="tertiary" id="cancelLogin" type="button">Cancel</button>
+					<button class="notion-button" data-variant="primary" type="submit">Login</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<main class="notion-shell portfolio-shell">
+		<section class="notion-hero portfolio-hero">
+			
+			<img class="portfolio-avatar" src="avatar.png" alt="Avatar" />
+			<span class="notion-eyebrow">Yroslav Korotysh</span>
+			<h1>Fullstack Developer &amp; UX/UI Designer</h1>
+			<p>Building robust web applications and designing intuitive user experiences.</p>
+			<div class="skills-list">
+				<span class="skill-tag">Video Editing (After Effects)</span>
+				<span class="skill-tag">HTML & CSS</span>
+				<span class="skill-tag">JavaScript / TypeScript</span>
+				<span class="skill-tag">Vite</span>
+				<span class="skill-tag">React & React Native</span>
+			</div>
+			<div class="notion-button-group">
+				<a class="notion-button" data-variant="primary" href="#projects">View Projects</a>
+				<a class="notion-button" data-variant="secondary" href="https://github.com/CatDog3545" target="_blank">GitHub</a>
+				<a class="notion-button" data-variant="secondary" href="https://t.me/allahdulalah" target="_blank">Telegram</a>
+				<a class="notion-button" data-variant="secondary" href="mailto:korotysaroslav@gmail.com">Email</a>
+				<button class="notion-button admin-only" data-variant="tertiary" id="openAddFromHero" type="button">Add project</button>
+			</div>
+		</section>
+
+		<section id="projects" aria-labelledby="projects-title">
+			<div class="section-heading">
+				<div>
+					<span class="notion-eyebrow">Gallery</span>
+					<h2 id="projects-title">Featured projects</h2>
+				</div>
+			</div>
+
+			<div class="category-tabs" role="tablist" aria-label="Project categories">
+				<button class="category-tab is-active" type="button" data-category="all">All Projects</button>
+				<button class="category-tab" type="button" data-category="personal">Personal Projects</button>
+				<button class="category-tab" type="button" data-category="client">Client Projects</button>
+			</div>
+
+			<div class="notion-card-grid project-grid" id="projectGrid" aria-live="polite"></div>
+		</section>
+
+		<p class="notion-footer">© 2026 korotysaroslav@gmail.com. All rights reserved.</p>
+	</main>
+
+	<div class="modal-backdrop" id="modalBackdrop" hidden>
+		<div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+			<div class="modal-header">
+				<div>
+					<span class="notion-eyebrow">New card</span>
+					<h2 id="modalTitle">Add a project</h2>
+				</div>
+				<button class="icon-button" id="closeModal" type="button" aria-label="Close add project window">×</button>
+			</div>
+
+			<form id="projectForm" class="project-form">
+				<div class="image-drop" id="imageDrop">
+					<input id="projectImage" name="projectImage" type="file" accept="image/*" />
+					<div class="image-preview" id="imagePreview">＋</div>
+					<div>
+						<strong>Upload a project picture</strong>
+						<p>PNG, JPG, GIF, or SVG. The image is stored locally in your browser.</p>
+					</div>
+				</div>
+
+				<div class="form-grid">
+					<div>
+						<label for="projectTitle">Project name</label>
+						<input id="projectTitle" name="projectTitle" type="text" placeholder="Example: Weather App" required />
+					</div>
+					<div>
+						<label for="projectUrl">Project website link</label>
+						<input id="projectUrl" name="projectUrl" type="url" placeholder="https://example.com" required />
+					</div>
+				</div>
+
+				<div>
+					<label for="projectCategory">Category</label>
+					<select id="projectCategory" name="projectCategory">
+						<option value="personal">Personal Projects</option>
+						<option value="client">Client Projects</option>
+					</select>
+				</div>
+
+				<div>
+					<label for="projectDescription">Short description</label>
+					<textarea id="projectDescription" name="projectDescription" placeholder="What does this project do?"></textarea>
+				</div>
+
+				<div class="modal-actions">
+					<button class="notion-button" data-variant="tertiary" id="cancelAdd" type="button">Cancel</button>
+					<button class="notion-button" data-variant="primary" type="submit">Add card</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<script>
+		// ==========================================
+		// 1. SUPABASE SETUP (Insert your keys here)
+		// ==========================================
+		const SUPABASE_URL = 'https://hseyvdrlotsoqwgkvqjs.supabase.co';
+		const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzZXl2ZHJsb3Rzb3F3Z2t2cWpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5NDc5ODMsImV4cCI6MjA5NjUyMzk4M30.oEKQpmhPwDIxvaX9TAqY7m97NV4nFcWtn4wUJDc_T_Q';
+		
+		const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+		// ==========================================
+		// 2. STATE & DOM ELEMENTS
+		// ==========================================
+		let projects = [];
+		let selectedImage = "";
+		let activeCategory = "all";
+		let isAdmin = false;
+
+		const grid = document.getElementById("projectGrid");
+		
+        // Project Modal
+		const projectModal = document.getElementById("modalBackdrop");
+		const projectForm = document.getElementById("projectForm");
+		const imageInput = document.getElementById("projectImage");
+		const imagePreview = document.getElementById("imagePreview");
+		const titleInput = document.getElementById("projectTitle");
+		const urlInput = document.getElementById("projectUrl");
+		const descriptionInput = document.getElementById("projectDescription");
+		const categoryInput = document.getElementById("projectCategory");
+        
+        // Login Modal
+        const loginModal = document.getElementById("loginModal");
+        const loginForm = document.getElementById("loginForm");
+        const loginEmail = document.getElementById("loginEmail");
+        const loginPassword = document.getElementById("loginPassword");
+        const adminLockBtn = document.getElementById("adminLockBtn");
+        const closeLoginModalBtn = document.getElementById("closeLoginModal");
+        const cancelLoginBtn = document.getElementById("cancelLogin");
+
+		const categoryTabs = document.querySelectorAll(".category-tab");
+
+		// ==========================================
+		// 3. AUTH LOGIC
+		// ==========================================
+        async function checkAuth() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            setAdminState(!!session);
+            
+            // Listen for auth changes
+            supabaseClient.auth.onAuthStateChange((event, session) => {
+                setAdminState(!!session);
+            });
+        }
+
+        function setAdminState(isLoggedIn) {
+            isAdmin = isLoggedIn;
+            if (isAdmin) {
+                document.body.classList.add("is-admin");
+                adminLockBtn.textContent = "🔓";
+                adminLockBtn.title = "Logout";
+            } else {
+                document.body.classList.remove("is-admin");
+                adminLockBtn.textContent = "🔒";
+                adminLockBtn.title = "Admin Access";
+            }
+            renderProjects();
+        }
+
+        adminLockBtn.addEventListener("click", async () => {
+            if (isAdmin) {
+                await supabaseClient.auth.signOut();
+            } else {
+                loginModal.hidden = false;
+                setTimeout(() => loginEmail.focus(), 100);
+            }
+        });
+
+        const closeLogin = () => { loginModal.hidden = true; loginForm.reset(); };
+        closeLoginModalBtn.addEventListener("click", closeLogin);
+        cancelLoginBtn.addEventListener("click", closeLogin);
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: loginEmail.value,
+                password: loginPassword.value
+            });
+            if (error) {
+                alert("Login failed: " + error.message);
+            } else {
+                closeLogin();
+            }
+        });
+
+		// ==========================================
+		// 4. DATA FETCHING
+		// ==========================================
+		async function fetchProjects() {
+            // Placeholder template if Supabase is not configured yet
+            if (SUPABASE_URL.includes("YOUR_PROJECT_REF")) {
+                projects = [
+                    {
+                        id: crypto.randomUUID(),
+                        title: "Setup Supabase",
+                        description: "Open the HTML file in an editor and insert your Supabase URL and Anon Key at the top of the script tag.",
+                        url: "https://supabase.com",
+                        category: "personal",
+                        image: makeSvgDataUri("Supabase Setup", "#3ecf8e", "#24b47e", "⚙️")
+                    }
+                ];
+                renderProjects();
+                return;
+            }
+
+            // Fetch from database
+            const { data, error } = await supabaseClient.from("projects").select("*").order("created_at", { ascending: false });
+            if (error) {
+                console.error("Error fetching projects:", error);
+            } else {
+                projects = data || [];
+                renderProjects();
+            }
+		}
+
+		function normalizeUrl(value) {
+			if (!value) return "#";
+			return /^https?:\/\//i.test(value) ? value : "https://" + value;
+		}
+
+		// ==========================================
+		// 5. RENDER LOGIC
+		// ==========================================
+		function renderProjects() {
+			grid.innerHTML = "";
+			const visibleProjects = activeCategory === "all"
+				? projects
+				: projects.filter(project => (project.category || "personal") === activeCategory);
+
+			visibleProjects.forEach(project => {
+				const card = document.createElement("article");
+				card.className = "notion-card project-card";
+				card.innerHTML = `
+					<button class="delete-card admin-only" type="button" aria-label="Delete ${escapeHtml(project.title)}" title="Delete card">🗑️</button>
+					<a class="project-card-link" href="${normalizeUrl(project.url)}" target="_blank" rel="noopener noreferrer">
+						<div class="project-image-wrap">
+							<img src="${project.image}" alt="${escapeHtml(project.title)} preview" class="project-image" />
+							<span class="open-pill">Open ↗</span>
+						</div>
+						<span class="project-category">${getCategoryLabel(project.category)}</span>
+						<h3>${escapeHtml(project.title)}</h3>
+						<p>${escapeHtml(project.description || "Click to visit this project website.")}</p>
+					</a>
+				`;
+				card.querySelector(".delete-card").addEventListener("click", () => deleteProject(project.id));
+				grid.appendChild(card);
+			});
+
+			if (!visibleProjects.length) {
+				const emptyState = document.createElement("div");
+				emptyState.className = "empty-state";
+				emptyState.textContent = "No projects in this category yet.";
+				grid.appendChild(emptyState);
+			}
+
+            // Only append Add Card if admin
+            if (isAdmin) {
+                const addCard = document.createElement("button");
+                addCard.className = "notion-card add-card admin-only";
+                addCard.type = "button";
+                addCard.innerHTML = `
+                    <div class="plus-mark">＋</div>
+                    <h3>Add project</h3>
+                    <p>Upload a picture and paste the link.</p>
+                `;
+                addCard.addEventListener("click", openProjectModal);
+                grid.appendChild(addCard);
+            }
+		}
+
+		function escapeHtml(value) {
+			return String(value).replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+		}
+
+		function getCategoryLabel(category) {
+			return category === "client" ? "Client Projects" : "Personal Projects";
+		}
+
+        function makeSvgDataUri(title, startColor, endColor, symbol) {
+			const safeTitle = title.replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]);
+			const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${startColor}"/><stop offset="1" stop-color="${endColor}"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="black" flood-opacity=".22"/></filter></defs><rect width="900" height="560" rx="42" fill="url(#g)"/><circle cx="760" cy="100" r="120" fill="white" opacity=".16"/><circle cx="130" cy="470" r="170" fill="white" opacity=".10"/><rect x="96" y="92" width="708" height="376" rx="28" fill="white" opacity=".18" filter="url(#shadow)"/><text x="136" y="210" font-family="Arial, sans-serif" font-size="96" font-weight="700" fill="white">${symbol}</text><text x="136" y="320" font-family="Arial, sans-serif" font-size="48" font-weight="700" fill="white">${safeTitle}</text><text x="136" y="380" font-family="Arial, sans-serif" font-size="24" fill="white" opacity=".86">Click to open project</text></svg>`;
+			return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+		}
+
+		// ==========================================
+		// 6. CRUD OPERATIONS
+		// ==========================================
+		async function deleteProject(projectId) {
+            if (!confirm("Are you sure you want to delete this project?")) return;
+            
+            const { error } = await supabaseClient.from("projects").delete().eq("id", projectId);
+            if (error) {
+                alert("Error deleting project: " + error.message);
+            } else {
+                projects = projects.filter(project => project.id !== projectId);
+                renderProjects();
+            }
+		}
+
+		function openProjectModal() {
+			projectModal.hidden = false;
+			document.body.classList.add("modal-open");
+			setTimeout(() => titleInput.focus(), 0);
+		}
+
+		function closeProjectModal() {
+			projectModal.hidden = true;
+			document.body.classList.remove("modal-open");
+			projectForm.reset();
+			selectedImage = "";
+			imagePreview.textContent = "＋";
+			imagePreview.style.backgroundImage = "";
+		}
+
+		document.getElementById("imageDrop").addEventListener("click", () => imageInput.click());
+
+		imageInput.addEventListener("change", event => {
+			const file = event.target.files && event.target.files[0];
+			if (!file) return;
+			const reader = new FileReader();
+			reader.onload = () => {
+				selectedImage = reader.result;
+				imagePreview.textContent = "";
+				imagePreview.style.backgroundImage = `url(${selectedImage})`;
+			};
+			reader.readAsDataURL(file);
+		});
+
+		projectForm.addEventListener("submit", async event => {
+			event.preventDefault();
+			const title = titleInput.value.trim();
+			const url = normalizeUrl(urlInput.value.trim());
+			if (!title || !url) return;
+
+            const newProject = {
+				id: Date.now(),
+				title,
+				url,
+				category: categoryInput.value,
+				description: descriptionInput.value.trim() || "Click to visit this project website.",
+				image: selectedImage || makeSvgDataUri(title, "#2783de", "#bf8eda", "✚")
+			};
+
+            const { data, error } = await supabaseClient.from("projects").insert([newProject]).select();
+            
+            if (error) {
+                alert("Error adding project: " + error.message);
+            } else {
+                if (data && data.length > 0) projects.unshift(data[0]);
+                renderProjects();
+                closeProjectModal();
+            }
+		});
+
+		// ==========================================
+		// 7. INITIALIZATION & LISTENERS
+		// ==========================================
+		categoryTabs.forEach(tab => {
+			tab.addEventListener("click", () => {
+				activeCategory = tab.dataset.category;
+				categoryTabs.forEach(item => item.classList.toggle("is-active", item === tab));
+				renderProjects();
+			});
+		});
+
+        const heroAddBtn = document.getElementById("openAddFromHero");
+        if (heroAddBtn) heroAddBtn.addEventListener("click", openProjectModal);
+
+		document.getElementById("closeModal").addEventListener("click", closeProjectModal);
+		document.getElementById("cancelAdd").addEventListener("click", closeProjectModal);
+		
+        projectModal.addEventListener("click", event => { if (event.target === projectModal) closeProjectModal(); });
+        loginModal.addEventListener("click", event => { if (event.target === loginModal) closeLogin(); });
+		
+        document.addEventListener("keydown", event => {
+			if (event.key === "Escape") {
+                if (!projectModal.hidden) closeProjectModal();
+                if (!loginModal.hidden) closeLogin();
+            }
+		});
+
+        // Run
+        checkAuth();
+		fetchProjects();
+	</script>
+
+</body>
+</html>
